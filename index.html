@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fran Gouveia Podologia | Saúde e Bem-Estar para seus Pés</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#524343",
+                        "surface-container-low": "#f5f3f3",
+                        "secondary-fixed-dim": "#abc8f8",
+                        "on-tertiary-fixed": "#1c1b1c",
+                        "surface-bright": "#fbf9f8",
+                        "on-primary": "#ffffff",
+                        "on-background": "#1b1c1c",
+                        "surface-tint": "#8a4d4e",
+                        "on-tertiary-container": "#373636",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#efeded",
+                        "background": "#fbf9f8",
+                        "primary": "#8a4d4e",
+                        "tertiary-container": "#a19e9e",
+                        "surface-variant": "#e4e2e2",
+                        "on-secondary-fixed": "#001c3b",
+                        "primary-fixed": "#ffdad9",
+                        "tertiary": "#5f5e5e",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#c9c6c6",
+                        "surface-dim": "#dbd9d9",
+                        "surface-container-highest": "#e4e2e2",
+                        "on-primary-container": "#592628",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#e5e2e2",
+                        "secondary-container": "#b0cdfe",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#eae8e7",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#484647",
+                        "on-surface": "#1b1c1c",
+                        "on-primary-fixed": "#380c0f",
+                        "outline": "#857372",
+                        "inverse-on-surface": "#f2f0f0",
+                        "secondary": "#425f8a",
+                        "inverse-surface": "#303030",
+                        "surface": "#fbf9f8",
+                        "on-primary-fixed-variant": "#6e3637",
+                        "on-secondary-fixed-variant": "#294870",
+                        "on-secondary-container": "#3a5781",
+                        "primary-fixed-dim": "#ffb3b3",
+                        "outline-variant": "#d7c2c1",
+                        "secondary-fixed": "#d5e3ff",
+                        "primary-container": "#d48c8c",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#ffb3b3",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1200px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "margin-mobile": "20px",
+                        "section-padding": "80px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Manrope"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-header { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .faq-item.active .faq-answer { max-height: 200px; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
+        .hero-gradient { background: radial-gradient(circle at top right, rgba(212, 140, 140, 0.15), transparent), radial-gradient(circle at bottom left, rgba(66, 95, 138, 0.05), transparent); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar Navigation -->
+<nav class="fixed top-0 w-full z-50 flex items-center justify-between px-margin-mobile h-16 w-full bg-surface/80 backdrop-blur-xl shadow-[0_4px_20px_rgba(66,95,138,0.05)] transition-all duration-300" id="top-nav">
+<div class="flex items-center gap-4">
+<button class="p-2 text-primary scale-95 active:scale-90 transition-transform" id="menu-btn">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="font-headline-md text-headline-md-mobile font-bold text-primary">Fran Gouveia Podologia</span>
+</div>
+<div class="hidden md:flex items-center gap-stack-lg">
+<a class="font-label-sm text-label-sm text-primary font-bold transition-colors" href="#inicio">Início</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#servicos">Serviços</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#diferenciais">Diferenciais</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#faq">FAQ</a>
+<a class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-sm hover:opacity-90 transition-all scale-95 active:scale-90" href="https://wa.me/5500000000000">Agendar</a>
+</div>
+</nav>
+<!-- NavigationDrawer (Mobile) -->
+<div class="fixed inset-0 bg-black/50 z-[55] opacity-0 pointer-events-none transition-opacity duration-300" id="drawer-overlay"></div>
+<aside class="fixed inset-y-0 left-0 w-80 z-[60] bg-surface shadow-2xl rounded-r-xl -translate-x-full transition-transform duration-300 ease-in-out" id="nav-drawer">
+<div class="p-stack-lg flex flex-col h-full">
+<div class="flex items-center justify-between mb-stack-lg border-b border-surface-variant pb-4">
+<span class="font-headline-md text-primary">Menu</span>
+<button class="text-on-surface-variant" id="close-drawer">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-4 p-4 bg-primary-container text-on-primary-container font-bold rounded-full transition-all" href="#inicio">
+<span class="material-symbols-outlined" data-icon="home">home</span> Início
+                </a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-variant rounded-full transition-all" href="#servicos">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span> Serviços
+                </a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-variant rounded-full transition-all" href="#diferenciais">
+<span class="material-symbols-outlined" data-icon="verified">verified</span> Diferenciais
+                </a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-variant rounded-full transition-all" href="#faq">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span> FAQ
+                </a>
+</div>
+<div class="mt-auto p-4 bg-surface-container rounded-xl">
+<p class="font-label-sm text-on-surface-variant mb-2">Fale conosco:</p>
+<a class="text-secondary font-bold flex items-center gap-2" href="https://wa.me/5500000000000">
+<span class="material-symbols-outlined" data-icon="chat">chat</span> WhatsApp
+                </a>
+</div>
+</div>
+</aside>
+<!-- Hero Section -->
+<section class="pt-32 pb-20 px-6 hero-gradient overflow-hidden" id="inicio">
+<div class="max-w-container-max mx-auto grid md:grid-cols-2 gap-12 items-center">
+<div class="reveal">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6 leading-tight">
+                    Sua saúde começa pelos <span class="text-primary">seus pés.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-lg">
+                    Tratamento especializado e indolor com o cuidado que você merece. Tecnologia e humanização para sua melhor caminhada.
+                </p>
+<a class="inline-flex items-center justify-center gap-3 bg-[#25D366] text-white px-8 h-14 md:h-16 rounded-full font-bold shadow-lg hover:shadow-xl hover:scale-105 transition-all w-full md:w-auto" href="https://wa.me/5500000000000">
+<span class="material-symbols-outlined" data-icon="chat" style="font-variation-settings: 'FILL' 1;">chat</span>
+                    Agendar Consulta no WhatsApp
+                </a>
+</div>
+<div class="relative reveal">
+<div class="absolute -top-10 -right-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/5] md:aspect-square">
+<img alt="Podologia" class="w-full h-full object-cover" data-alt="A professional podiatry clinic setting featuring a close-up of a patient's well-cared-for feet resting on a pristine white treatment chair. The lighting is soft and bright, highlighting the clinic's luxury aesthetic with soft pink and white tones. The atmosphere is serene and therapeutic, with out-of-focus sterile medical equipment in the background ensuring a medical yet spa-like feeling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs-wgKDxRka7tv2FAMbwjIvnF9EO8Cvn3VthBqEbHX5isW7MT-g-X70vQTzrny-O603jOfmRUFAQn6MAGZZFUnAXF4nS7xEfRYYZR0PgX4u85opLsVdhZLALwoKrESKpijWoKpagvZsj9hnow7eF-ujJFgafEslrsvrtoDhn1xyWFA8QLfHY3ZIcqSuZS7D_ceJt2z0tawVUVEUT0r8lp7K4iQiAcQ8VKSB9VioE2Wj19ooa1w6OCxsPzCp9Upxke_yMlH4iBjZGY"/>
+</div>
+<div class="absolute -bottom-6 -left-6 bg-surface p-6 rounded-xl shadow-xl border border-surface-variant hidden md:block">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div>
+<p class="font-bold text-primary">Atendimento Premium</p>
+<p class="text-label-sm text-on-surface-variant">Especialista Certificada</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pain Points Section -->
+<section class="py-section-padding px-6 bg-white">
+<div class="max-w-container-max mx-auto text-center mb-16 reveal">
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-secondary mb-4">Seus pés pedem ajuda?</h2>
+<div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+</div>
+<div class="max-w-container-max mx-auto grid md:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="reveal p-8 rounded-2xl bg-surface border border-surface-variant hover:shadow-2xl transition-all group">
+<div class="w-16 h-16 bg-primary-fixed rounded-xl flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="healing">healing</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-on-surface">Unhas Encravadas</h3>
+<p class="text-on-surface-variant leading-relaxed">Alívio imediato e tratamento definitivo para acabar com o desconforto e inflamações recorrentes.</p>
+</div>
+<!-- Card 2 -->
+<div class="reveal p-8 rounded-2xl bg-surface border border-surface-variant hover:shadow-2xl transition-all group" style="transition-delay: 100ms;">
+<div class="w-16 h-16 bg-primary-fixed rounded-xl flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="footprint">footprint</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-on-surface">Calos e Calosidades</h3>
+<p class="text-on-surface-variant leading-relaxed">Remoção técnica e indolor, devolvendo a suavidade e a saúde à pele dos seus pés.</p>
+</div>
+<!-- Card 3 -->
+<div class="reveal p-8 rounded-2xl bg-surface border border-surface-variant hover:shadow-2xl transition-all group" style="transition-delay: 200ms;">
+<div class="w-16 h-16 bg-primary-fixed rounded-xl flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="error">error</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-on-surface">Dores ao Caminhar</h3>
+<p class="text-on-surface-variant leading-relaxed">Avaliação postural e biomecânica para identificar e tratar as causas reais das suas dores.</p>
+</div>
+</div>
+</section>
+<!-- Services Grid -->
+<section class="py-section-padding px-6 bg-surface-container-low" id="servicos">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 reveal">
+<div>
+<span class="font-label-sm text-primary tracking-widest uppercase mb-2 block">Nossos Tratamentos</span>
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-on-surface">Especialidades Clínicas</h2>
+</div>
+<p class="max-w-md text-on-surface-variant mt-4 md:mt-0">Oferecemos o que há de mais moderno na podologia para garantir resultados duradouros e bem-estar completo.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-gutter">
+<!-- Service 1 -->
+<div class="bg-white p-2 rounded-2xl shadow-sm reveal group">
+<div class="aspect-video rounded-xl overflow-hidden mb-6">
+<img alt="Podologia Clínica" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A macro shot of professional podiatry instruments like a sterilized nipper and probe arranged elegantly on a soft pink linen surface. The lighting is bright and clean, emphasizing a high-end medical environment. The color palette consists of soft pastels, clinical blues, and pristine whites, conveying hygiene and professional care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSjGoSPxEWT-Aqiq7-lGaedk97OT_m_VsByBb3sANKQSR4TxRxwl3GFa7XyEGVLSv37OQy5vnRXcSK-ktCSN2YcZt8tfFfHWx-zb4Zva6ehjaTFYPCL_OsnSDLWxYbB0bs6-L8IXjib864Dbt6YwwbeBdErhf4DViPoocO8-71zKK4OQnHSW6qHMV2_-zu4vFqujsJyvkaQILOCHHLOw4GTXXBP6h43PGebu-WMduo1v0jXRDIaG3VVbJiq1BDXatoKHjtp4dTS18"/>
+</div>
+<div class="px-6 pb-6">
+<h4 class="font-headline-md text-on-surface mb-2">Podologia Clínica</h4>
+<p class="text-on-surface-variant text-body-md mb-4">Tratamento completo de prevenção e manutenção da saúde dos pés para todas as idades.</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-variant text-on-surface-variant text-[10px] px-3 py-1 rounded-full uppercase tracking-tighter">Pé Diabético</span>
+<span class="bg-surface-variant text-on-surface-variant text-[10px] px-3 py-1 rounded-full uppercase tracking-tighter">Prevenção</span>
+</div>
+</div>
+</div>
+<!-- Service 2 -->
+<div class="bg-white p-2 rounded-2xl shadow-sm reveal group" style="transition-delay: 100ms;">
+<div class="aspect-video rounded-xl overflow-hidden mb-6">
+<img alt="Correção de Unhas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A focused image of a podiatrist wearing blue clinical gloves performing a delicate nail correction procedure. The lighting is focused and warm, creating a sense of trust and precision. The background is a minimalist medical spa office with soft pink accents and high-quality equipment, reflecting a premium healthcare experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBa_ejKZExpWq2GG0l_kmNGM9Rvcw7D6qEF75Hl7MJbB-TV6EMcVO4Gk4ggd96z1FLZsg3MQN21NqrZvD8ny6CmiEd10xhe_k4MmfAGhThUzA00395hHBhfulHgcGUa-xvbeWJodqoKmUidv0P7DSRIvo-9blGjYFTLGVXkGduu0pEBPNLrr8eG-vo1Z5v3vG626v7OtJZgEbIIBTKeoilDvBvPdBzn_M20r6DDW68C7opiJA0XgUnP4QMRicAXmVoGit-m_LvJLA"/>
+</div>
+<div class="px-6 pb-6">
+<h4 class="font-headline-md text-on-surface mb-2">Correção de Unhas</h4>
+<p class="text-on-surface-variant text-body-md mb-4">Aplicação de órteses para correção de curvatura, evitando que a unha encrave novamente.</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-variant text-on-surface-variant text-[10px] px-3 py-1 rounded-full uppercase tracking-tighter">Órteses</span>
+<span class="bg-surface-variant text-on-surface-variant text-[10px] px-3 py-1 rounded-full uppercase tracking-tighter">Corretivo</span>
+</div>
+</div>
+</div>
+<!-- Service 3 -->
+<div class="bg-white p-2 rounded-2xl shadow-sm reveal group" style="transition-delay: 200ms;">
+<div class="aspect-video rounded-xl overflow-hidden mb-6">
+<img alt="Tratamento de Micoses" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A bright clinical setting showing a specialized laser treatment device used for fungal nail infections. The image is clean and sterile, featuring the clinic's signature color palette of white, clinical blue, and soft pink. The focus is on the advanced technology and hygienic environment, creating a sense of reliability and modern medical care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCobgh2Il6i53eUx6kxd2Qt7xufMlJ3xDyBhIiu7AolY934LOcBgrQI2KJOGx4mHnnwO8mHFBNyXFa2BSiHDV9yCw7yQKg9VDjc-g95KMIcCC3g6nZssnwMBTJ-nwXFtGrM7hvYEJifMbren1L5gcYzmA3lxfGiZh70jOVeAaGLZRyLhEHD9WS6n4m663Zy-ubZMEYb68nt1cN9BTEVQF6YxVO6LF7uHOEReVvRJVAFwniFp3uhNw2rDiZTO-0q_QP__2-mbqTsm6o"/>
+</div>
+<div class="px-6 pb-6">
+<h4 class="font-headline-md text-on-surface mb-2">Tratamento de Micoses</h4>
+<p class="text-on-surface-variant text-body-md mb-4">Protocolos avançados e lasers para eliminação eficaz de fungos e regeneração da unha.</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-variant text-on-surface-variant text-[10px] px-3 py-1 rounded-full uppercase tracking-tighter">Laserterapia</span>
+<span class="bg-surface-variant text-on-surface-variant text-[10px] px-3 py-1 rounded-full uppercase tracking-tighter">Recuperação</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Differentials -->
+<section class="py-section-padding px-6 bg-white overflow-hidden" id="diferenciais">
+<div class="max-w-container-max mx-auto grid md:grid-cols-2 gap-16 items-center">
+<div class="relative reveal order-2 md:order-1">
+<div class="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[120%] bg-secondary/5 rounded-[40px] rotate-3"></div>
+<img alt="Clínica Luxo" class="rounded-3xl shadow-2xl relative z-10" data-alt="A luxurious clinical reception area with a minimalist design, featuring high ceilings, soft white walls, and elegant blue velvet furniture. The lighting is soft and ambient, coming from designer fixtures. Potted green plants add a touch of life and wellness to the space, which is pristine and reflects a high-end medical spa aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzYkxmUN1rwuOGDKJm3Zmlv4TQv-jCg2I6O2HQC0hvPiyNGwbQDSSk1YswrSr3g03HMwrHHqBU-U7Os2Zo7mA2rdxM3xIdh6NLkP_ya_dTp7LL7YX1pi2HTmB-EjhhP5JHh6ndYRomacsjaNWqsE6BPEyf22oMESXB6eJZqG94KgCAqT7p20kZzZYNQ-Qh2Jmn0CT7qiuDyltlICNP9U8-3FRFAPelIoxN9G2XWvZto-lFLb2JjZfFJsvkBO9RNrPd3l0dvs1EKLQ"/>
+</div>
+<div class="reveal order-1 md:order-2">
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-secondary mb-8 leading-tight">Por que escolher a Fran Gouveia?</h2>
+<ul class="space-y-6">
+<li class="flex items-start gap-4">
+<div class="mt-1 w-6 h-6 rounded-full bg-secondary text-white flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[14px]" data-icon="check">check</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Atendimento Humanizado</p>
+<p class="text-on-surface-variant">Cada paciente é único. Ouvimos suas queixas com empatia para oferecer a melhor solução.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="mt-1 w-6 h-6 rounded-full bg-secondary text-white flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[14px]" data-icon="check">check</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Materiais 100% Estéreis</p>
+<p class="text-on-surface-variant">Rigor absoluto com normas de biossegurança e autoclavação de todo instrumental.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="mt-1 w-6 h-6 rounded-full bg-secondary text-white flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[14px]" data-icon="check">check</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Resultados na Primeira Sessão</p>
+<p class="text-on-surface-variant">Foco total no alívio da dor e na melhora estética imediata dos seus pés.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-section-padding px-6 bg-surface-container-low">
+<div class="max-w-container-max mx-auto text-center mb-16 reveal">
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-4">O que dizem nossos pacientes</h2>
+<p class="text-on-surface-variant">A satisfação de quem voltou a caminhar sem dor.</p>
+</div>
+<div class="max-w-container-max mx-auto grid md:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="bg-white p-8 rounded-2xl shadow-sm reveal">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface-variant italic mb-6">"Cheguei com muita dor por causa de uma unha encravada. O atendimento foi maravilhoso, indolor e saí flutuando!"</p>
+<div class="flex items-center gap-4">
+<img alt="Paciente" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs5_WHO1pn0FrfB6TFqFFDNbqR-tXynQTk14skwHBK8I5f0e8SROy2KhquDr77iXC4UCehy74cP_oXAOKJLo_NzRsPltqsT4Sal8m2DYTi-g8mOA-cUvdgVKH3oMvmnRhVynGqJUQjQ8dbySBA7yVXIpEEAbQWKU6lqTYAR1SR7yZCj7rvB8YFLJfUiIK0JSuel5VZholdhzvZiGG78GsFYojgw2PkKOM4NEx8Fr9VIxz5PvJr0vG3RoJOY9mHo64BOhw24H_D0go"/>
+<div>
+<p class="font-bold text-on-surface">Mariana Silva</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Paciente de Podologia Clínica</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-white p-8 rounded-2xl shadow-sm reveal" style="transition-delay: 100ms;">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface-variant italic mb-6">"Ambiente extremamente limpo e profissional. A Fran é uma excelente profissional, muito cuidadosa com os detalhes."</p>
+<div class="flex items-center gap-4">
+<img alt="Paciente" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADN4iI6cRjquRiHpUvN5cjE8PJDtJjDIz-w_rK8BtIl7atwQRiwmJVcXJ3ArAXKjrpdXtcttGohbjZIhAijE1_BNtf__O8QGYH-TIDezDr0-TGCk6HiB2o0l8PkC0B0lOLDZH1eHuwU7bS39bJ1raf7vzsB6u7i7ASM2cvQqgDpvxltk6tu2M0GoGDN93b4tQQGSem6aWfgkYzLWUtIFUVy5GBOXimlH0a6hQL4vGl5iWMfWhbVwpu-PT1wQn5h3RKzCRh0pTwHBc"/>
+<div>
+<p class="font-bold text-on-surface">Roberto Oliveira</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Paciente de Micose</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-white p-8 rounded-2xl shadow-sm reveal" style="transition-delay: 200ms;">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface-variant italic mb-6">"Sempre tive medo de podólogos, mas aqui me senti super segura. O tratamento de calosidades foi impecável."</p>
+<div class="flex items-center gap-4">
+<img alt="Paciente" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7szRmNTmUwo5SiXxz6W467kyeE6u8LZfjrI79MqSamiTgzVgyee8ggaoSdCDsqI1xU4HZQeDzq4oaHJquJUtq2zE6bJsuwERGgKnchf0SEDAl5ICCEJdGhzrMLBNm5_4K9BWl_a6UE_H7Q7ujgourr823SlqiBd-CZp1M6t88y4nXqxJfQlW0yK_lq0kMCcfWnT94szFGrvh8ML6przwpmjdw5AVMEce6RLpYKvjKwbG1jcdwWdykARVms4PZL2l-elGlt_RrSP8"/>
+<div>
+<p class="font-bold text-on-surface">Cláudia Mendes</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Paciente de Calosidades</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-section-padding px-6 bg-white" id="faq">
+<div class="max-w-[800px] mx-auto reveal">
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-center text-secondary mb-12">Dúvidas Frequentes</h2>
+<div class="space-y-4">
+<!-- FAQ Item 1 -->
+<div class="faq-item border border-surface-variant rounded-xl overflow-hidden">
+<button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-surface-variant/20 transition-colors">
+<span class="font-bold text-on-surface">O procedimento de unha encravada dói?</span>
+<span class="material-symbols-outlined faq-icon transition-transform" data-icon="expand_more">expand_more</span>
+</button>
+<div class="faq-answer px-6 pb-6 text-on-surface-variant">
+                        Não. Utilizamos técnicas modernas e precisas para garantir que o procedimento seja o mais confortável possível, focando no alívio imediato da pressão.
+                    </div>
+</div>
+<!-- FAQ Item 2 -->
+<div class="faq-item border border-surface-variant rounded-xl overflow-hidden">
+<button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-surface-variant/20 transition-colors">
+<span class="font-bold text-on-surface">Qual o intervalo ideal entre as sessões?</span>
+<span class="material-symbols-outlined faq-icon transition-transform" data-icon="expand_more">expand_more</span>
+</button>
+<div class="faq-answer px-6 pb-6 text-on-surface-variant">
+                        Para manutenção preventiva, recomendamos uma visita a cada 30 a 45 dias. Em casos de tratamento (micoses, órteses), o intervalo pode variar conforme a recomendação.
+                    </div>
+</div>
+<!-- FAQ Item 3 -->
+<div class="faq-item border border-surface-variant rounded-xl overflow-hidden">
+<button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-surface-variant/20 transition-colors">
+<span class="font-bold text-on-surface">Atendem crianças e idosos?</span>
+<span class="material-symbols-outlined faq-icon transition-transform" data-icon="expand_more">expand_more</span>
+</button>
+<div class="faq-answer px-6 pb-6 text-on-surface-variant">
+                        Sim! Temos protocolos especializados para podogeriatria e podopediatria, com cuidado redobrado para peles sensíveis.
+                    </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-section-padding px-6 bg-secondary text-white text-center relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-[120px]"></div>
+<div class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-[120px]"></div>
+</div>
+<div class="max-w-container-max mx-auto relative z-10 reveal">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-8">Transforme sua caminhada hoje mesmo.</h2>
+<p class="font-body-lg text-body-lg mb-12 max-w-2xl mx-auto opacity-90">Não deixe para amanhã a dor que você pode resolver hoje. Recupere o prazer de caminhar sem preocupações.</p>
+<a class="inline-flex items-center justify-center gap-3 bg-[#25D366] text-white px-10 h-16 rounded-full font-bold shadow-xl hover:bg-[#1ebc5a] hover:scale-105 transition-all text-lg" href="https://wa.me/5500000000000">
+<span class="material-symbols-outlined" data-icon="chat" style="font-variation-settings: 'FILL' 1;">chat</span>
+                Agendar Agora no WhatsApp
+            </a>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-highest py-16 px-margin-mobile">
+<div class="max-w-container-max mx-auto flex flex-col items-center gap-stack-lg text-center">
+<span class="font-headline-md text-primary font-bold">Fran Gouveia Podologia</span>
+<div class="flex gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+</a>
+</div>
+<div class="flex flex-wrap justify-center gap-6 text-on-surface-variant font-body-md">
+<a class="hover:text-primary underline" href="#">Privacidade</a>
+<a class="hover:text-primary underline" href="#">Termos</a>
+<a class="hover:text-primary underline" href="#">Contato</a>
+</div>
+<p class="text-on-surface-variant font-body-md mt-8">
+                © 2024 Fran Gouveia Podologia. Todos os direitos reservados.
+            </p>
+</div>
+</footer>
+<!-- FAB WhatsApp -->
+<a aria-label="WhatsApp" class="fixed bottom-8 right-8 w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all z-[100]" href="https://wa.me/5500000000000">
+<span class="material-symbols-outlined text-3xl" data-icon="chat" style="font-variation-settings: 'FILL' 1;">chat</span>
+</a>
+<script>
+        // Drawer Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const closeDrawer = document.getElementById('close-drawer');
+        const drawer = document.getElementById('nav-drawer');
+        const overlay = document.getElementById('drawer-overlay');
+
+        const toggleDrawer = () => {
+            drawer.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('opacity-0');
+            overlay.classList.toggle('pointer-events-none');
+            document.body.classList.toggle('overflow-hidden');
+        };
+
+        menuBtn.addEventListener('click', toggleDrawer);
+        closeDrawer.addEventListener('click', toggleDrawer);
+        overlay.addEventListener('click', toggleDrawer);
+
+        // Close drawer on link click
+        document.querySelectorAll('#nav-drawer a').forEach(link => {
+            link.addEventListener('click', toggleDrawer);
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                });
+
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Reveal Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Header Scroll Shadow
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('top-nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>
